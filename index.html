@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Weatherly - Real-time weather, air quality and 7-day forecasts.">
+    <meta name="author" content="Safayet Sajid">
+
+    <title>Weatherly | Weather Forecast App</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div class="logo">
+                <span class="logo-icon">☀</span>
+                <h1>Weather<span>ly</span></h1>
+            </div>
+
+            <div class="header-actions">
+
+                <button class="theme-btn" id="themeToggle" aria-label="Switch color theme">
+                    🌙
+                </button>
+
+                <button class="location-btn" id="locationBtn">
+                    📍 My Location
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- SEARCH -->
+        <section class="search-section">
+
+            <h2>Weather Forecast</h2>
+
+            <p>Discover weather conditions anywhere in the world.</p>
+
+            <form class="search-box" id="searchForm">
+
+                <span class="search-icon">🔍</span>
+
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search for a city..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" id="searchBtn">
+                    Search
+                </button>
+
+            </form>
+
+            <p class="error-message" id="errorMessage" role="alert"></p>
+
+        </section>
+
+
+        <main>
+
+            <!-- CURRENT WEATHER -->
+            <section class="current-weather" id="currentWeather">
+
+                <div class="weather-top">
+
+                    <div>
+                        <p class="weather-label">CURRENT WEATHER</p>
+
+                        <h2 id="cityName">Dhaka, Bangladesh</h2>
+
+                        <p id="currentDate">Loading date...</p>
+                    </div>
+
+                    <div class="weather-icon" id="weatherIcon">
+                        ☀️
+                    </div>
+
+                </div>
+
+
+                <!-- TEMPERATURE -->
+                <div class="temperature-section">
+
+                    <h3 id="temperature">--°</h3>
+
+                    <div>
+                        <p id="weatherDescription">Loading...</p>
+
+                        <p class="feels-like">
+                            Feels like <span id="feelsLike">--°</span>
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- WEATHER DETAILS -->
+                <div class="weather-details">
+
+                    <div class="detail-card">
+                        <span>💧</span>
+                        <div>
+                            <p>Humidity</p>
+                            <h4 id="humidity">--%</h4>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <span>💨</span>
+                        <div>
+                            <p>Wind Speed</p>
+                            <h4 id="windSpeed">-- km/h</h4>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <span>🌡️</span>
+                        <div>
+                            <p>Pressure</p>
+                            <h4 id="pressure">-- hPa</h4>
+                        </div>
+                    </div>
+
+                    <div class="detail-card">
+                        <span>👁️</span>
+                        <div>
+                            <p>Visibility</p>
+                            <h4 id="visibility">-- km</h4>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SUNRISE AND SUNSET -->
+            <section class="extra-section">
+
+                <h2>Sunrise & Sunset</h2>
+
+                <div class="sun-grid">
+
+                    <div class="info-card sun-card">
+                        <div class="info-icon">🌅</div>
+                        <div>
+                            <p>Sunrise</p>
+                            <h3 id="sunrise">--:--</h3>
+                        </div>
+                    </div>
+
+                    <div class="info-card sun-card">
+                        <div class="info-icon">🌇</div>
+                        <div>
+                            <p>Sunset</p>
+                            <h3 id="sunset">--:--</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- UV INDEX -->
+            <section class="extra-section">
+
+                <h2>UV Index</h2>
+
+                <div class="info-card uv-card">
+
+                    <div class="uv-main">
+                        <div class="info-icon">☀️</div>
+
+                        <div>
+                            <p>Current UV Index</p>
+                            <h3 id="uvIndex">--</h3>
+                            <span id="uvDescription">Loading...</span>
+                        </div>
+                    </div>
+
+                    <div class="uv-progress">
+                        <div class="uv-progress-fill" id="uvProgress"></div>
+                    </div>
+
+                    <div class="uv-scale">
+                        <span>Low</span>
+                        <span>Moderate</span>
+                        <span>High</span>
+                        <span>Extreme</span>
+                    </div>
+
+                    <p class="uv-daily">
+                        Today's maximum: <strong id="dailyUV">--</strong>
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- AIR QUALITY -->
+            <section class="extra-section">
+
+                <h2>Air Quality</h2>
+
+                <div class="air-card">
+
+                    <div class="air-header">
+                        <div>
+                            <p>US Air Quality Index</p>
+                            <h3 id="aqiValue">--</h3>
+                            <span id="aqiDescription">Loading...</span>
+                        </div>
+
+                        <div class="air-icon">🌿</div>
+                    </div>
+
+                    <div class="air-details">
+
+                        <div>
+                            <p>PM2.5</p>
+                            <h4 id="pm25">-- µg/m³</h4>
+                        </div>
+
+                        <div>
+                            <p>PM10</p>
+                            <h4 id="pm10">-- µg/m³</h4>
+                        </div>
+
+                        <div>
+                            <p>European AQI</p>
+                            <h4 id="euAqi">--</h4>
+                        </div>
+
+                    </div>
+
+                    <p class="air-note">
+                        Air quality information is provided by Open-Meteo.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- 7-DAY FORECAST -->
+            <section class="forecast-section">
+
+                <h2>7-Day Forecast</h2>
+
+                <div class="forecast-container" id="forecastContainer">
+                    <!-- Forecast cards generated by JavaScript -->
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>
+                © 2026 Weatherly |
+                Developed by
+                <strong>Safayet Sajid</strong>
+            </p>
+
+            <p>
+                Weather and air quality data provided by
+                <a href="https://open-meteo.com/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Open-Meteo
+                </a>
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
